@@ -15,7 +15,15 @@ All rates are decimal annual rates (for example, `0.045` means 4.5%). Prices are
 
 ## Run end to end
 
-With Docker installed, run this single command from the project directory in PowerShell:
+On Windows, run this single command from the project directory (Docker is not required):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+The script sets the source path and runs the bundled synthetic example with Python's standard library. No package installation is needed.
+
+For a container run, when Docker is installed, use this single command in PowerShell:
 
 ```powershell
 docker run --rm (docker build -q -t yubi-bond-engine .)
