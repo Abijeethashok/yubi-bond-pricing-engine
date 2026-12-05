@@ -1,8 +1,8 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 Candidate Name: Abijeeth Ashok
 Institution & Roll Identifier: VIT | Registration No. 23BAI1452
-GitHub Repository Link: [URL]
-Target Commit Hash: [SHA]
+GitHub Repository Link: https://github.com/Abijeethashok/yubi-bond-pricing-engine
+Target Commit Hash: Provided separately to the coordinator with the repository link. A commit cannot contain its own exact SHA because changing the file changes that SHA.
 
 ## 1. Problem Definition
 Price fixed-rate bullet bonds deterministically from explicit terms and settlement inputs. Return future cash flows, accrued interest, clean/dirty price, yield to maturity and interest-rate risk measures.
