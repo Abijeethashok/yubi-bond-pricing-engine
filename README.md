@@ -31,14 +31,14 @@ docker run --rm (docker build -q -t yubi-bond-engine .)
 
 The container uses Python 3.12.8 and pins the build backend. It prints JSON with future cash flows, accrued interest, clean and dirty price, solved yield, and risk measures.
 
-For local development, install the project and run the same sample:
+For local development, you can install the project and invoke the CLI:
 
 ```powershell
 python -m pip install -e .
 bond-engine examples/sample_bonds.json
 ```
 
-Run the invariant and edge-case suite with:
+The test and benchmark scripts locate the local `src` package themselves, so no package installation or `PYTHONPATH` setting is needed for these commands. Run the invariant and edge-case suite with:
 
 ```powershell
 python -m unittest discover -s tests -v

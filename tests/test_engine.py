@@ -1,5 +1,9 @@
 from datetime import date
+from pathlib import Path
+import sys
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from bond_engine.conventions import DayCount, year_fraction
 from bond_engine.demand import quantity_demanded

@@ -5,8 +5,12 @@ from __future__ import annotations
 import json
 import platform
 import statistics
+import sys
 from datetime import date
+from pathlib import Path
 from time import perf_counter_ns
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from bond_engine.conventions import DayCount
 from bond_engine.models import Bond
