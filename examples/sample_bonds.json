@@ -11,7 +11,13 @@
       "face_value": 100.0,
       "day_count": "ACT/ACT-ISDA",
       "business_day_adjustment": "following",
+      "holidays": ["2026-12-15"],
       "currency": "USD",
+      "market_curve": [
+        {"tenor_years": 1.0, "zero_rate": 0.04},
+        {"tenor_years": 3.0, "zero_rate": 0.043},
+        {"tenor_years": 5.0, "zero_rate": 0.047}
+      ],
       "demand_reference_price": 100.0,
       "demand_reference_quantity": 1000000,
       "price_elasticity": 1.2

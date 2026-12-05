@@ -21,15 +21,21 @@ def coupon_dates(bond: Bond) -> list[date]:
     return dates
 
 
-def _adjust_payment_date(d: date, adjustment: str) -> date:
-    if adjustment == "none" or d.weekday() < 5:
+def _adjust_payment_date(d: date, adjustment: str, holidays: frozenset[date]) -> date:
+    if adjustment == "none":
+        return d
+
+    def is_business_day(candidate: date) -> bool:
+        return candidate.weekday() < 5 and candidate not in holidays
+
+    if is_business_day(d):
         return d
     candidate = d
-    while candidate.weekday() >= 5:
+    while not is_business_day(candidate):
         candidate += timedelta(days=1)
     if adjustment == "modified_following" and candidate.month != d.month:
         candidate = d
-        while candidate.weekday() >= 5:
+        while not is_business_day(candidate):
             candidate -= timedelta(days=1)
     return candidate
 
@@ -38,12 +44,18 @@ def cash_flows(bond: Bond) -> list[CashFlow]:
     dates = coupon_dates(bond)
     flows: list[CashFlow] = []
     start = bond.issue_date
+    holidays = frozenset(bond.holidays)
     for unadjusted_payment in dates:
         accrual = year_fraction(start, unadjusted_payment, bond.day_count)
         amount = bond.face_value * bond.coupon_rate * accrual
         if unadjusted_payment == bond.maturity_date:
             amount += bond.face_value
-        flows.append(CashFlow(start, _adjust_payment_date(unadjusted_payment, bond.business_day_adjustment), amount, accrual))
+        flows.append(CashFlow(
+            start,
+            _adjust_payment_date(unadjusted_payment, bond.business_day_adjustment, holidays),
+            amount,
+            accrual,
+        ))
         start = unadjusted_payment
     return flows
 

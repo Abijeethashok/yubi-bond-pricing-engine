@@ -10,6 +10,7 @@ from pathlib import Path
 from .conventions import DayCount
 from .demand import quantity_demanded
 from .models import Bond
+from .market_data import ZeroCurve, clean_price_from_curve, dirty_price_from_curve
 from .pricing import clean_price, dirty_price, risk_measures, yield_to_maturity
 from .schedule import accrued_interest, cash_flows
 
@@ -24,6 +25,7 @@ def value_record(record: dict) -> dict:
         day_count=DayCount(record.get("day_count", "ACT/ACT-ISDA")),
         business_day_adjustment=record.get("business_day_adjustment", "none"),
         end_of_month=bool(record.get("end_of_month", False)),
+        holidays=tuple(date.fromisoformat(d) for d in record.get("holidays", [])),
     )
     settlement = date.fromisoformat(record["settlement_date"])
     rate = float(record["yield_rate"])
@@ -53,6 +55,15 @@ def value_record(record: dict) -> dict:
             float(record["demand_reference_quantity"]),
             float(record["price_elasticity"]),
         )
+    if "market_curve" in record:
+        curve = ZeroCurve(tuple(
+            (float(node["tenor_years"]), float(node["zero_rate"]))
+            for node in record["market_curve"]
+        ))
+        curve_dirty = dirty_price_from_curve(bond, settlement, curve)
+        result["market_curve_dirty_price"] = curve_dirty
+        result["market_curve_clean_price"] = clean_price_from_curve(bond, settlement, curve)
+        result["market_curve_zero_rate_compounding"] = "continuous"
     return result
 
 

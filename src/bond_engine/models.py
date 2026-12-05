@@ -19,6 +19,7 @@ class Bond:
     day_count: DayCount = DayCount.ACT_ACT_ISDA
     business_day_adjustment: str = "none"
     end_of_month: bool = False
+    holidays: tuple[date, ...] = ()
 
     def __post_init__(self) -> None:
         if self.maturity_date <= self.issue_date:
@@ -31,6 +32,8 @@ class Bond:
             raise ValueError("face_value must be finite and positive")
         if self.business_day_adjustment not in ("none", "following", "modified_following"):
             raise ValueError("business_day_adjustment must be none, following, or modified_following")
+        if any(not isinstance(day, date) for day in self.holidays):
+            raise ValueError("holidays must contain date objects")
 
 
 @dataclass(frozen=True)
