@@ -1,0 +1,13 @@
+[project]
+name = "yubi-bond-pricing-engine"
+version = "0.1.0"
+description = "Deterministic bond pricing engine for the VIT x Yubi campus challenge"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+bond-engine = "bond_engine.cli:main"
+
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"

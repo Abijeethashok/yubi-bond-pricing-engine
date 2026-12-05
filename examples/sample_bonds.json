@@ -1,0 +1,20 @@
+{
+  "bonds": [
+    {
+      "bond_id": "DEMO-5Y-4PCT",
+      "issue_date": "2023-06-15",
+      "maturity_date": "2028-06-15",
+      "settlement_date": "2026-12-07",
+      "coupon_rate": 0.04,
+      "yield_rate": 0.045,
+      "frequency": 2,
+      "face_value": 100.0,
+      "day_count": "ACT/ACT-ISDA",
+      "business_day_adjustment": "following",
+      "currency": "USD",
+      "demand_reference_price": 100.0,
+      "demand_reference_quantity": 1000000,
+      "price_elasticity": 1.2
+    }
+  ]
+}
